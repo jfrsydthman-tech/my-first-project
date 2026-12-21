@@ -12,6 +12,10 @@ let banned = []
 async function start() {
     const { state, saveCreds } = await useMultiFileAuthState('session')
     const sock = makeWASocket({ auth: state, logger: pino({ level: 'silent' }), printQRInTerminal: true })
+    if (!state.creds.registered) {
+const code = await sock.requestPairingCode('249907772669')
+console.log('PAIRING CODE:', code)
+    }
     sock.ev.on('creds.update', saveCreds)
 
     sock.ev.on('connection.update', (u) => {
