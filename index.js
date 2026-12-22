@@ -18,8 +18,11 @@ console.log('PAIRING CODE:', code)
     }
     sock.ev.on('creds.update', saveCreds)
 
-    sock.ev.on('connection.update', (u) => {
-        if (u.connection === 'close') start()
+    sock.ev.on('connection.update', (u) => {*
+        if (u.connection === 'close') *{*
+            console.log('Closed, retry in 30s...')
+setTimeout(() => start(), 30000)
+    }
         if (u.connection === 'open') console.log('✅ البوت اشتغل!')
     })
 
